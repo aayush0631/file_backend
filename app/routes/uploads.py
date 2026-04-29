@@ -8,12 +8,12 @@ from app.schemas.dataset import FileUploadResponse
 
 router = APIRouter()
 
-# ✅ Proper path handling (modern way)
+# Proper path handling
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 UPLOAD_DIR = BASE_DIR / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
-# ✅ Temporary in-memory DB
+# Temporary in-memory DB
 FILES_DB = []
 
 
@@ -22,7 +22,7 @@ class ModelDate(str, Enum):
     yesterday = "yesterday"
 
 
-# ✅ Upload file
+# Upload file
 @router.post("/", response_model=FileUploadResponse)
 async def upload_file(file: UploadFile = File(...)):
     file_id = str(uuid.uuid4())
@@ -54,9 +54,9 @@ async def upload_file(file: UploadFile = File(...)):
     )
 
 
-# ✅ Get all files
+# Get all files
 @router.get("/", response_model=list[FileUploadResponse])
-async def get_all_files():
+async def get_all_files(limit:int = 10,skip:int = 0):
     return [
         FileUploadResponse(
             file_id=file["file_id"],
@@ -68,9 +68,9 @@ async def get_all_files():
     ]
 
 
-# ✅ Filter by date (must come BEFORE /{file_id})
+# Filter by date (must come BEFORE /{file_id})
 @router.get("/filter/date/{date_filter}", response_model=list[FileUploadResponse])
-async def filter_by_date(date_filter: ModelDate):
+async def filter_by_date(date_filter: ModelDate,limit:int = 10):
     now = datetime.now(timezone.utc)
     filtered = []
 
@@ -98,7 +98,7 @@ async def filter_by_date(date_filter: ModelDate):
     ]
 
 
-# ✅ Get file by ID
+# Get file by ID
 @router.get("/{file_id}", response_model=FileUploadResponse)
 async def get_file(file_id: str):
     for file in FILES_DB:
