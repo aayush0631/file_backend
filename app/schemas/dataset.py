@@ -8,8 +8,21 @@ class FileUploadResponse(BaseModel):
     uploaded_at: datetime
     message: str
 
-    class Config:
-        from_attributes = True
+    #for front end developers to understand the response structure and for better documentation
+
+    model_config = {
+        "from_attributes": True,
+        "json_schema_extra": {
+            "examples": [
+                {
+                    "file_id": "c1a2b3d4-uuid-example",
+                    "filename": "dataset.csv",
+                    "uploaded_at": "2026-05-06T10:30:00Z",
+                    "message": "File uploaded successfully"
+                }
+            ]
+        }
+    }
 
 
 class DatasetInfo(BaseModel):
@@ -18,5 +31,18 @@ class DatasetInfo(BaseModel):
     rows: int
     columns: int
 
-    class Config:
-        from_attributes = True
+    #for front end developers to understand the response structure and for better documentation
+
+    model_config = {
+        "from_attributes": True,
+        "json_schema_extra": {
+            "examples": [
+                {
+                    "file_id": "c1a2b3d4-uuid-example",
+                    "filename": "dataset.csv",
+                    "rows": 1000,
+                    "columns": 12
+                }
+            ]
+        }
+    }
